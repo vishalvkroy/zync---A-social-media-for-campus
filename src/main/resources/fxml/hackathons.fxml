@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.zync.controller.HackathonsController"
+      styleClass="panel-root" spacing="0">
+
+    <HBox styleClass="panel-header" alignment="CENTER_LEFT" spacing="12">
+        <padding><Insets top="18" right="24" bottom="18" left="24"/></padding>
+        <Label text="Hackathon Partner Finder" styleClass="panel-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="skillFilter" promptText="Filter by skill…" styleClass="zync-input" prefWidth="180"/>
+        <Button text="+ Post Request" onAction="#showCreateDialog" styleClass="btn-primary"/>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="feed-scroll">
+        <VBox spacing="16" styleClass="feed-container">
+            <padding><Insets top="16" right="24" bottom="16" left="24"/></padding>
+            <VBox fx:id="hackathonContainer" spacing="14"/>
+            <Button fx:id="loadMoreBtn" text="Load more" onAction="#loadMore"
+                    styleClass="btn-ghost" maxWidth="Infinity"/>
+        </VBox>
+    </ScrollPane>
+</VBox>

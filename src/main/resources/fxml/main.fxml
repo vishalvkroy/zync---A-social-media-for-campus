@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.zync.controller.MainController"
+            styleClass="main-root">
+
+    <!-- ── LEFT SIDEBAR ── -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="220" spacing="4">
+            <padding><Insets top="24" right="12" bottom="24" left="12"/></padding>
+
+            <!-- Brand -->
+            <Label text="⚡ Zync" styleClass="sidebar-brand"/>
+            <Region minHeight="20"/>
+
+            <!-- Nav items -->
+            <Button fx:id="navFeed"       text="🏠  Feed"          styleClass="nav-btn,nav-active" maxWidth="Infinity" onAction="#showFeed"/>
+            <Button fx:id="navHackathons" text="🚀  Hackathons"     styleClass="nav-btn" maxWidth="Infinity" onAction="#showHackathons"/>
+            <Button fx:id="navEvents"     text="📅  Events"         styleClass="nav-btn" maxWidth="Infinity" onAction="#showEvents"/>
+            <Button fx:id="navMessages"   text="💬  Messages"       styleClass="nav-btn" maxWidth="Infinity" onAction="#showMessages"/>
+            <Button fx:id="navPeople"     text="👥  People"         styleClass="nav-btn" maxWidth="Infinity" onAction="#showPeople"/>
+            <Button fx:id="navLeaderboard" text="🏆  Leaderboard"   styleClass="nav-btn" maxWidth="Infinity" onAction="#showLeaderboard"/>
+            <Button fx:id="navProfile"     text="👤  Profile"        styleClass="nav-btn" maxWidth="Infinity" onAction="#showProfile"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Profile footer -->
+            <HBox styleClass="sidebar-profile" spacing="10" alignment="CENTER_LEFT" onMouseClicked="#showProfile" style="-fx-cursor:hand;">
+                <Label fx:id="sidebarAvatar" text="Z" styleClass="avatar-circle"/>
+                <VBox spacing="2">
+                    <Label fx:id="sidebarName" text="Loading…" styleClass="sidebar-username"/>
+                    <Label fx:id="sidebarBranch" text="" styleClass="sidebar-meta"/>
+                </VBox>
+            </HBox>
+            <Button text="Sign Out" styleClass="btn-ghost" maxWidth="Infinity" onAction="#signOut"/>
+        </VBox>
+    </left>
+
+    <!-- ── MAIN CONTENT ── -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area" VBox.vgrow="ALWAYS"/>
+    </center>
+
+</BorderPane>

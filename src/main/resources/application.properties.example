@@ -1,0 +1,32 @@
+# Server
+server.port=8080
+
+# PostgreSQL Database
+spring.datasource.url=jdbc:postgresql://localhost:5432/zync_db
+spring.datasource.username=YOUR_DB_USERNAME
+spring.datasource.password=YOUR_DB_PASSWORD
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# JPA / Hibernate
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.show-sql=false
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.properties.hibernate.format_sql=true
+
+# Flyway
+spring.flyway.enabled=true
+spring.flyway.locations=classpath:db/migration
+spring.flyway.baseline-on-migrate=true
+
+# JWT
+zync.jwt.secret=ZyncSuperSecretKeyForJWTSigningMustBe256BitsLongAtLeast1234567890
+zync.jwt.expiration=86400000
+
+# File Upload
+spring.servlet.multipart.enabled=true
+spring.servlet.multipart.max-file-size=10MB
+spring.servlet.multipart.max-request-size=10MB
+
+# Logging
+logging.level.com.zync=DEBUG
+logging.level.org.springframework.security=WARN

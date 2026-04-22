@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.zync.controller.LoginController"
+      styleClass="auth-root" prefWidth="1100" prefHeight="720">
+
+    <!-- ── LEFT: Brand Panel ─────────────────────────────────────── -->
+    <VBox styleClass="brand-panel" alignment="CENTER" HBox.hgrow="ALWAYS">
+        <padding><Insets top="72" right="64" bottom="72" left="64"/></padding>
+
+        <Label text="⚡" styleClass="brand-icon"/>
+        <Region minHeight="8"/>
+        <Label text="Zync" styleClass="brand-name"/>
+        <Region minHeight="8"/>
+        <Label text="Your campus. Connected." styleClass="brand-tagline"/>
+
+        <Region minHeight="56"/>
+
+        <!-- Feature list -->
+        <VBox spacing="28" alignment="CENTER_LEFT" maxWidth="320">
+            <HBox spacing="18" alignment="CENTER_LEFT">
+                <Label text="🚀" styleClass="feat-icon"/>
+                <VBox spacing="3">
+                    <Label text="Find Hackathon Partners" styleClass="feat-title"/>
+                    <Label text="Team up with talented peers for your next build" styleClass="feat-sub"/>
+                </VBox>
+            </HBox>
+            <HBox spacing="18" alignment="CENTER_LEFT">
+                <Label text="📢" styleClass="feat-icon"/>
+                <VBox spacing="3">
+                    <Label text="Campus Feed" styleClass="feat-title"/>
+                    <Label text="Share wins, internships and opportunities" styleClass="feat-sub"/>
+                </VBox>
+            </HBox>
+            <HBox spacing="18" alignment="CENTER_LEFT">
+                <Label text="🏆" styleClass="feat-icon"/>
+                <VBox spacing="3">
+                    <Label text="Reputation System" styleClass="feat-title"/>
+                    <Label text="Climb the leaderboard, build your campus brand" styleClass="feat-sub"/>
+                </VBox>
+            </HBox>
+            <HBox spacing="18" alignment="CENTER_LEFT">
+                <Label text="💬" styleClass="feat-icon"/>
+                <VBox spacing="3">
+                    <Label text="Direct Messaging" styleClass="feat-title"/>
+                    <Label text="Connect privately with classmates and seniors" styleClass="feat-sub"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <Region minHeight="56"/>
+
+        <Label text="Made for students, by students" styleClass="brand-footer"/>
+    </VBox>
+
+    <!-- ── RIGHT: Auth Panel ────────────────────────────────────── -->
+    <VBox styleClass="auth-panel" alignment="CENTER" minWidth="480" maxWidth="480">
+        <padding><Insets top="64" right="56" bottom="64" left="56"/></padding>
+
+        <!-- Header -->
+        <VBox alignment="CENTER_LEFT" spacing="6">
+            <Label fx:id="authTitle" text="Welcome back 👋" styleClass="auth-title"/>
+            <Label fx:id="authSubtitle" text="Sign in to your campus account" styleClass="auth-subtitle"/>
+        </VBox>
+
+        <Region minHeight="32"/>
+
+        <!-- Tabs -->
+        <HBox spacing="0" styleClass="tab-bar" alignment="CENTER">
+            <Button fx:id="loginTabBtn" text="Sign In"
+                    styleClass="tab-btn,tab-active"
+                    onAction="#showLogin" maxWidth="Infinity"
+                    HBox.hgrow="ALWAYS"/>
+            <Button fx:id="registerTabBtn" text="Create Account"
+                    styleClass="tab-btn"
+                    onAction="#showRegister" maxWidth="Infinity"
+                    HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <Region minHeight="28"/>
+
+        <!-- ── LOGIN FORM ──────────────────────── -->
+        <VBox fx:id="loginForm" spacing="18">
+            <VBox spacing="7">
+                <Label text="Email address" styleClass="input-label"/>
+                <TextField fx:id="loginEmail" promptText="you@college.edu" styleClass="zync-input"/>
+            </VBox>
+            <VBox spacing="7">
+                <Label text="Password" styleClass="input-label"/>
+                <PasswordField fx:id="loginPassword" promptText="••••••••" styleClass="zync-input"/>
+            </VBox>
+            <Label fx:id="loginError" styleClass="error-label" managed="false" visible="false"/>
+            <Region minHeight="6"/>
+            <Button text="Sign In  →" onAction="#handleLogin"
+                    styleClass="btn-primary" maxWidth="Infinity" prefHeight="46"/>
+        </VBox>
+
+        <!-- ── REGISTER FORM ───────────────────── -->
+        <VBox fx:id="registerForm" spacing="16" visible="false" managed="false">
+            <VBox spacing="7">
+                <Label text="Full name" styleClass="input-label"/>
+                <TextField fx:id="regName" promptText="Arjun Sharma" styleClass="zync-input"/>
+            </VBox>
+            <VBox spacing="7">
+                <Label text="College email" styleClass="input-label"/>
+                <TextField fx:id="regEmail" promptText="you@college.edu" styleClass="zync-input"/>
+            </VBox>
+            <VBox spacing="7">
+                <Label text="Password" styleClass="input-label"/>
+                <PasswordField fx:id="regPassword" promptText="Min 8 characters" styleClass="zync-input"/>
+            </VBox>
+            <HBox spacing="14">
+                <VBox spacing="7" HBox.hgrow="ALWAYS">
+                    <Label text="Branch" styleClass="input-label"/>
+                    <TextField fx:id="regBranch" promptText="CSE, ECE, ME…" styleClass="zync-input"/>
+                </VBox>
+                <VBox spacing="7">
+                    <Label text="Year" styleClass="input-label"/>
+                    <TextField fx:id="regYear" promptText="1 – 4" styleClass="zync-input" prefWidth="82"/>
+                </VBox>
+            </HBox>
+            <Label fx:id="regError" styleClass="error-label" managed="false" visible="false"/>
+            <Region minHeight="4"/>
+            <Button text="Create Account  →" onAction="#handleRegister"
+                    styleClass="btn-primary" maxWidth="Infinity" prefHeight="46"/>
+        </VBox>
+
+    </VBox>
+</HBox>

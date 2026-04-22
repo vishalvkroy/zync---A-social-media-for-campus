@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.zync.controller.FeedController"
+      styleClass="feed-root" VBox.vgrow="ALWAYS">
+
+    <!-- ── CENTER: Main Feed ──────────────────────────────────── -->
+    <ScrollPane fx:id="feedScroll" fitToWidth="true" HBox.hgrow="ALWAYS"
+                styleClass="feed-scroll" vbarPolicy="AS_NEEDED" hbarPolicy="NEVER">
+        <VBox spacing="0" maxWidth="620" minWidth="400">
+            <padding><Insets top="24" right="24" bottom="32" left="24"/></padding>
+
+            <!-- Compose Card -->
+            <VBox styleClass="compose-card" spacing="12">
+                <padding><Insets top="16" right="20" bottom="16" left="20"/></padding>
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Label fx:id="composeAvatar" text="?" styleClass="avatar-circle"/>
+                    <TextArea fx:id="postInput"
+                              promptText="What's on your mind?"
+                              styleClass="compose-input"
+                              prefRowCount="2" wrapText="true"
+                              HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Label text="Post as:" styleClass="compose-label"/>
+                    <ComboBox fx:id="postTypeBox" styleClass="type-combo" prefWidth="148"/>
+                    <Button text="Post" onAction="#createPost" styleClass="btn-post"/>
+                </HBox>
+            </VBox>
+
+            <Region minHeight="16"/>
+
+            <!-- Posts Container -->
+            <VBox fx:id="postsContainer" spacing="16"/>
+
+            <Region minHeight="16"/>
+
+            <!-- Load More -->
+            <Button fx:id="loadMoreBtn" text="Load more posts"
+                    onAction="#loadMore" styleClass="btn-load-more"
+                    maxWidth="Infinity" visible="false" managed="false"/>
+        </VBox>
+    </ScrollPane>
+
+    <!-- ── RIGHT: Panel ───────────────────────────────────────── -->
+    <ScrollPane styleClass="right-panel-scroll" minWidth="300" maxWidth="300"
+                fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="NEVER">
+        <VBox fx:id="rightPanel" styleClass="right-panel" spacing="16">
+            <padding><Insets top="24" right="20" bottom="24" left="8"/></padding>
+        </VBox>
+    </ScrollPane>
+
+</HBox>

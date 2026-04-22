@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.zync.controller.ProfileController"
+      styleClass="panel-root">
+
+    <HBox styleClass="panel-header" alignment="CENTER_LEFT" spacing="12">
+        <padding><Insets top="16" right="20" bottom="16" left="20"/></padding>
+        <Label text="My Profile" styleClass="panel-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Edit Profile" onAction="#openEditProfile" styleClass="btn-accent-sm"/>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="feed-scroll">
+        <VBox spacing="16" styleClass="feed-container">
+            <padding><Insets top="20" right="24" bottom="20" left="24"/></padding>
+
+            <!-- Profile Card -->
+            <VBox styleClass="content-card" spacing="0">
+                <!-- Banner -->
+                <HBox fx:id="bannerBox" styleClass="profile-banner" minHeight="120" prefHeight="120"/>
+
+                <VBox spacing="12">
+                    <padding><Insets top="16" right="20" bottom="20" left="20"/></padding>
+
+                    <!-- Avatar + Name row -->
+                    <HBox spacing="16" alignment="BOTTOM_LEFT">
+                        <Label fx:id="avatarLabel" styleClass="avatar-circle-lg"/>
+                        <VBox spacing="4" VBox.vgrow="ALWAYS">
+                            <Label fx:id="nameLabel" styleClass="panel-title"/>
+                            <Label fx:id="headlineLabel" styleClass="post-meta"/>
+                        </VBox>
+                        <VBox alignment="CENTER_RIGHT" spacing="6">
+                            <Label fx:id="reputationLabel" styleClass="rp-rep"/>
+                            <Label fx:id="completenessLabel" styleClass="post-meta"/>
+                        </VBox>
+                    </HBox>
+
+                    <Separator/>
+
+                    <!-- Bio -->
+                    <Label fx:id="bioLabel" styleClass="post-content" wrapText="true"/>
+
+                    <!-- Meta row -->
+                    <HBox spacing="20" alignment="CENTER_LEFT">
+                        <Label fx:id="branchLabel" styleClass="card-meta"/>
+                        <Label fx:id="yearLabel" styleClass="card-meta"/>
+                    </HBox>
+
+                    <!-- Skills -->
+                    <FlowPane fx:id="skillsPane" hgap="8" vgap="8"/>
+
+                    <!-- Links -->
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label fx:id="githubLabel" styleClass="skill-chip"/>
+                        <Label fx:id="linkedinLabel" styleClass="skill-chip"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+
+            <!-- Edit Form (hidden by default) -->
+            <VBox fx:id="editForm" styleClass="content-card" spacing="12" visible="false" managed="false">
+                <padding><Insets top="16" right="20" bottom="20" left="20"/></padding>
+                <Label text="Edit Profile" styleClass="card-title"/>
+                <Separator/>
+
+                <Label text="Headline" styleClass="input-label"/>
+                <TextField fx:id="headlineInput" promptText="e.g. Full-Stack Dev · Open to opportunities"
+                           styleClass="zync-input"/>
+
+                <Label text="Bio" styleClass="input-label"/>
+                <TextArea fx:id="bioInput" promptText="Tell your college about yourself…"
+                          prefRowCount="3" wrapText="true" styleClass="post-textarea"/>
+
+                <HBox spacing="12">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Branch" styleClass="input-label"/>
+                        <TextField fx:id="branchInput" promptText="e.g. CSE" styleClass="zync-input"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Year" styleClass="input-label"/>
+                        <TextField fx:id="yearInput" promptText="1-4" styleClass="zync-input"/>
+                    </VBox>
+                </HBox>
+
+                <Label text="Skills (comma-separated)" styleClass="input-label"/>
+                <TextField fx:id="skillsInput" promptText="Java, Spring Boot, React…" styleClass="zync-input"/>
+
+                <Label text="GitHub URL" styleClass="input-label"/>
+                <TextField fx:id="githubInput" promptText="https://github.com/username" styleClass="zync-input"/>
+
+                <Label text="LinkedIn URL" styleClass="input-label"/>
+                <TextField fx:id="linkedinInput" promptText="https://linkedin.com/in/username" styleClass="zync-input"/>
+
+                <Label text="Profile Visibility" styleClass="input-label"/>
+                <ComboBox fx:id="visibilityBox" styleClass="zync-input"/>
+
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Button text="Cancel" onAction="#cancelEdit" styleClass="btn-ghost"/>
+                    <Button text="Save Changes" onAction="#saveProfile" styleClass="btn-primary"/>
+                </HBox>
+                <Label fx:id="editStatus" styleClass="post-meta" wrapText="true"/>
+            </VBox>
+
+            <!-- Activity -->
+            <Label text="Recent Posts" styleClass="rp-section-title"/>
+            <VBox fx:id="activityContainer" spacing="10"/>
+
+        </VBox>
+    </ScrollPane>
+</VBox>

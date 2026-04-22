@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.zync.controller.MessagesController"
+      styleClass="panel-root">
+
+    <!-- Left: conversation list -->
+    <VBox styleClass="chat-sidebar" prefWidth="260" spacing="0">
+        <HBox styleClass="panel-header" alignment="CENTER_LEFT">
+            <padding><Insets top="18" right="16" bottom="18" left="16"/></padding>
+            <Label text="Messages" styleClass="panel-title"/>
+        </HBox>
+        <TextField fx:id="searchUser" promptText="Search people…"
+                   styleClass="zync-input chat-search"/>
+        <ListView fx:id="conversationList" VBox.vgrow="ALWAYS" styleClass="conversation-list"/>
+    </VBox>
+
+    <!-- Divider -->
+    <Separator orientation="VERTICAL"/>
+
+    <!-- Right: message thread -->
+    <VBox HBox.hgrow="ALWAYS" spacing="0">
+        <!-- Chat header -->
+        <HBox fx:id="chatHeader" styleClass="chat-header" alignment="CENTER_LEFT" spacing="12">
+            <padding><Insets top="14" right="20" bottom="14" left="20"/></padding>
+            <Label fx:id="chatAvatar" text="?" styleClass="avatar-circle"/>
+            <VBox spacing="2">
+                <Label fx:id="chatPartnerName" text="Select a conversation" styleClass="chat-partner-name"/>
+                <Label fx:id="chatPartnerMeta" text="" styleClass="sidebar-meta"/>
+            </VBox>
+        </HBox>
+        <Separator/>
+
+        <!-- Messages -->
+        <ScrollPane fx:id="messagesScrollPane" fitToWidth="true" VBox.vgrow="ALWAYS"
+                    styleClass="messages-scroll">
+            <VBox fx:id="messagesContainer" spacing="8" styleClass="messages-container">
+                <padding><Insets top="16" right="20" bottom="16" left="20"/></padding>
+            </VBox>
+        </ScrollPane>
+
+        <!-- Input -->
+        <HBox styleClass="chat-input-bar" spacing="10" alignment="CENTER">
+            <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+            <TextField fx:id="messageInput" promptText="Type a message…"
+                       HBox.hgrow="ALWAYS" styleClass="zync-input"
+                       onAction="#sendMessage"/>
+            <Button text="Send" onAction="#sendMessage" styleClass="btn-primary"/>
+        </HBox>
+    </VBox>
+</HBox>
